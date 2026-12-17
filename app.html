@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Baixando o XScan…</title>
+    <meta name="robots" content="noindex">
+    <link rel="icon" href="/paginas/ico-xscan-.ico" type="image/x-icon">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/regular/style.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/fill/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>@keyframes rise{0%{opacity:0;transform:translateY(16px)}}@keyframes ping{0%{transform:scale(.85);opacity:.8}to{transform:scale(1.25);opacity:0}}:root{--green-primary:#22c55e;--green-dark:#16a34a;--green-deeper:#15803d;--green-light:#dcfce7;--green-subtle:#f0fdf4;--white:#ffffff;--gray-50:#f8faf9;--gray-100:#edf2ee;--gray-200:#e3eae5;--gray-600:#647067;--gray-900:#17231b;--font-display:'Bricolage Grotesque', system-ui, sans-serif;--font-body:'Instrument Sans', system-ui, sans-serif;--ease:cubic-bezier(.2, .8, .2, 1);--gutter:clamp(20px, 5vw, 56px)}*,::after,::before{margin:0;padding:0;box-sizing:border-box}body{min-height:100vh;display:flex;flex-direction:column;font-family:var(--font-body);background:var(--white);color:var(--gray-900);line-height:1.6;-webkit-font-smoothing:antialiased}a{color:inherit}ul{list-style:none}:focus-visible{outline:3px solid var(--green-primary);outline-offset:3px;border-radius:4px}.wrap{max-width:1240px;margin:0 auto;padding-inline:var(--gutter);width:100%}header{height:68px;border-bottom:1px solid var(--gray-200)}.bar{height:100%;display:flex;align-items:center}.logo,h1{letter-spacing:-.03em}.logo{font:800 24px var(--font-display);text-decoration:none;color:var(--gray-900)}main{flex:1;padding:clamp(48px,8vw,96px) var(--gutter);background:var(--gray-50)}.box{width:100%;max-width:560px;text-align:center;animation:rise .7s var(--ease) both}.ring,main{display:grid;place-items:center}.ring{position:relative;width:112px;height:112px;margin:0 auto 32px;border-radius:50%;background:var(--green-light);color:var(--green-deeper);font-size:52px}.ring::after{content:"";position:absolute;inset:-2px;border-radius:50%;border:2px solid var(--green-primary);opacity:0;animation:ping 2.2s ease-out infinite}h1{font:800 clamp(32px,5vw,52px)/1.05 var(--font-display);text-wrap:balance}.status{margin-top:14px;font-size:17px;color:var(--gray-600)}.fallback{margin:36px 0 18px;font-size:16px}.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:16px 30px;border-radius:12px;border:1.5px solid transparent;background:var(--green-primary);color:var(--gray-900);font:600 17px var(--font-body);text-decoration:none;cursor:pointer;transition:background .2s,color .2s,transform .2s}.btn i{font-size:22px}.btn:hover{background:var(--green-deeper);color:var(--white)}.btn:active{transform:translateY(1px)}.back,.tips{font-size:15px}.tips{margin:44px auto 0;padding-top:24px;border-top:1px solid var(--gray-200);display:grid;gap:12px;text-align:left;color:var(--gray-600)}.tips li{display:flex;gap:10px;align-items:flex-start}.tips i{flex:none;margin-top:2px;font-size:20px;color:var(--green-dark)}.back{display:inline-block;margin-top:32px;font-weight:600;text-underline-offset:5px;text-decoration-color:var(--green-primary);text-decoration-thickness:2px}.back:hover{text-decoration-color:var(--gray-900)}.foot nav a,footer{color:var(--gray-200)}footer{background:var(--gray-900);padding:40px 0}.foot,.foot nav{display:flex;flex-wrap:wrap}.foot{align-items:center;justify-content:space-between;gap:20px 40px}footer .logo{color:var(--white)}.foot nav{gap:8px 24px}.foot nav a{font-size:14px;text-decoration:none}.foot nav a:hover{color:var(--green-primary);text-decoration:underline;text-underline-offset:4px}.copy,.note{font-size:13px;color:rgba(227,234,229,.65)}.note{flex-basis:100%;max-width:70ch;padding-top:20px;border-top:1px solid rgba(227,234,229,.15);line-height:1.7;color:rgba(227,234,229,.6)}@media (prefers-reduced-motion:reduce){*,::after,::before{animation:none!important;transition-duration:.01ms!important}}</style>
+</head>
+<body>
+    <header>
+        <div class="wrap bar"><a href="/" class="logo" aria-label="XScan, início">XScan</a></div>
+    </header>
+
+    <main>
+        <div class="box">
+            <div class="ring" aria-hidden="true"><i class="ph-fill ph-android-logo"></i></div>
+            <h1>Seu download vai começar</h1>
+            <p class="status" id="status" aria-live="polite">Começando em 3…</p>
+
+            <p class="fallback">Caso o download não inicie, clique no botão abaixo.</p>
+            <a href="xscan.apk" id="again" download class="btn"><i class="ph ph-download-simple"></i>Baixar novamente</a>
+
+            <ul class="tips">
+                <li><i class="ph ph-check-circle"></i>Quando terminar, abra o arquivo baixado e toque em instalar.</li>
+                <li><i class="ph ph-check-circle"></i>Se o Android avisar sobre fontes desconhecidas, permita a instalação para o navegador que você está usando.</li>
+                <li><i class="ph ph-check-circle"></i>O XScan funciona somente em aparelhos Android.</li>
+            </ul>
+            <a href="/" class="back">Voltar ao início</a>
+        </div>
+    </main>
+
+    <footer>
+        <div class="wrap foot">
+            <a href="/" class="logo" aria-label="XScan, início">XScan</a>
+            <nav aria-label="Documentos legais">
+                <a href="/termos-de-uso">Termos de Uso</a>
+                <a href="/politica-de-privacidade">Política de Privacidade</a>
+            </nav>
+            <p class="copy">&copy; 2026 XScan. Todos os direitos reservados.</p>
+            <p class="note">O XScan foi feito com muito carinho e ficou no ar por 1 ano. Seu criador amava este projeto, mas não tem mais condições de continuar. Obrigado a todos que usaram e fizeram parte dessa história. Até a próxima!</p>
+        </div>
+    </footer>
+
+    <script>const APK_URL="xscan.apk",again=document.getElementById("again"),status=document.getElementById("status");function startDownload(){const t=document.createElement("a");t.href=APK_URL,t.download="",document.body.appendChild(t),t.click(),t.remove(),status.textContent="Download iniciado. Procure o arquivo na pasta Downloads."}again.href=APK_URL;let n=3;const timer=setInterval(()=>{n--,n>0?status.textContent="Começando em "+n+"…":(clearInterval(timer),startDownload())},1e3);again.addEventListener("click",()=>{clearInterval(timer),status.textContent="Download iniciado. Procure o arquivo na pasta Downloads."});</script>
+</body>
+</html>
