@@ -3,9 +3,8 @@ const fs = require('fs');
 const path = require('path');
 
 const PORT = process.env.PORT || 3000;
-const TRUST_PROXY = process.env.TRUST_PROXY === '1'; // use 1 se estiver atrás de nginx/cloudflare
 
-// ===== ROTAS PERMITIDAS (só essas existem) =====
+// ===== ROTAS =====
 const ROTAS = {
   '/': {
     file: path.join(__dirname, 'index.html'),
@@ -22,67 +21,13 @@ const ROTAS = {
   },
 };
 
-// ===== LIMITE DE REQUISIÇÕES =====
-const JANELA_MS = 10_000;   // janela de 10s
-const MAX_REQ = 30;         // máximo de requisições por IP na janela
-const BLOQUEIO_MS = 60_000; // bloqueio de 60s quando estourar
-
-const ips = new Map(); // ip -> { count, inicio, bloqueadoAte }
-
-function getIp(req) {
-  if (TRUST_PROXY) {
-    const fwd = req.headers['x-forwarded-for'];
-    if (fwd) return fwd.split(',')[0].trim();
-  }
-  return req.socket.remoteAddress || 'desconhecido';
-}
-
-function limitado(ip) {
-  const agora = Date.now();
-  let r = ips.get(ip);
-
-  if (!r) {
-    ips.set(ip, { count: 1, inicio: agora, bloqueadoAte: 0 });
-    return false;
-  }
-  if (agora < r.bloqueadoAte) return true;
-
-  if (agora - r.inicio > JANELA_MS) {
-    r.count = 1;
-    r.inicio = agora;
-    return false;
-  }
-
-  r.count++;
-  if (r.count > MAX_REQ) {
-    r.bloqueadoAte = agora + BLOQUEIO_MS;
-    return true;
-  }
-  return false;
-}
-
-// limpa IPs antigos da memória
-setInterval(() => {
-  const agora = Date.now();
-  for (const [ip, r] of ips) {
-    if (agora > r.bloqueadoAte && agora - r.inicio > JANELA_MS) ips.delete(ip);
-  }
-}, 60_000).unref();
-
-// ===== SERVIDOR =====
 function negar(res, status, msg) {
   res.writeHead(status, { 'Content-Type': 'text/plain; charset=utf-8' });
   res.end(msg);
 }
 
+// ===== SERVIDOR =====
 const server = http.createServer((req, res) => {
-  const ip = getIp(req);
-
-  if (limitado(ip)) {
-    res.setHeader('Retry-After', '60');
-    return negar(res, 429, 'Muitas requisições. Tente mais tarde.');
-  }
-
   if (req.method !== 'GET' && req.method !== 'HEAD') {
     return negar(res, 405, 'Método não permitido');
   }
@@ -100,8 +45,6 @@ const server = http.createServer((req, res) => {
     const headers = {
       'Content-Type': rota.type,
       'Content-Length': stat.size,
-      'X-Content-Type-Options': 'nosniff',
-      'X-Frame-Options': 'DENY',
     };
     if (rota.download) {
       headers['Content-Disposition'] = `attachment; filename="${rota.download}"`;
@@ -116,11 +59,5 @@ const server = http.createServer((req, res) => {
     stream.pipe(res);
   });
 });
-
-// proteção contra conexões lentas/penduradas
-server.headersTimeout = 10_000;
-server.requestTimeout = 60_000;
-server.keepAliveTimeout = 5_000;
-server.maxHeadersCount = 50;
 
 server.listen(PORT, () => console.log(`Servidor rodando na porta ${PORT}`));
